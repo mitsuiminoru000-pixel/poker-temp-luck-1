@@ -1,0 +1,73 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+
+artifacts/
+models/
+*.joblib
+*.pkl
+*.pickle
+
+.env
+.DS_Store
+
+# runtime: captured live validator traffic (do not commit)
+axon_data/
+logs/
+models/*.joblib
+.env
+
+# ============================================================================
+# PUBLISH SCOPE — track ONLY the model + model-run files (pocker_4 / axon miner).
+# Last rules in the file -> override everything above.
+# (.env, poker44/ base, hands_generator data, axon_data, logs, docs, tests = local.)
+# ============================================================================
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/setup.py
+!/pyproject.toml
+
+# model: ML package (stacked model + axon-capture + live-calibration)
+!/poker44_ml/
+/poker44_ml/*
+!/poker44_ml/*.py
+
+# model: training code
+!/training/
+/training/*
+!/training/*.py
+
+# model: artifact loader
+!/src/
+/src/*
+!/src/poker44_model_base/
+/src/poker44_model_base/*
+!/src/poker44_model_base/*.py
+
+# model: trained deployment artifact (only this one)
+!/models/
+/models/*
+!/models/poker44_stacked_robust.joblib
+
+# model-run: miner entrypoints (axon serving + capture + adaptation)
+!/neurons/
+/neurons/*
+!/neurons/__init__.py
+!/neurons/miner.py
+!/neurons/axon_miner.py
+
+# model-run: launch script
+!/scripts/
+/scripts/*
+!/scripts/miner/
+/scripts/miner/*
+!/scripts/miner/run/
+/scripts/miner/run/*
+!/scripts/miner/run/run_miner_pm2.sh
